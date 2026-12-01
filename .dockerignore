@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!api/
+!api/main.py
+!artifacts/
+!artifacts/fraud_model.joblib

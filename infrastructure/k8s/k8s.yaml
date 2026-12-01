@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: credit-fraud-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: credit-fraud-api
+  template:
+    metadata:
+      labels:
+        app: credit-fraud-api
+    spec:
+      containers:
+        - name: credit-fraud-api
+          image: jukanti/credit-fraud:v1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: credit-fraud-api
+spec:
+  selector:
+    app: credit-fraud-api
+  ports:
+    - port: 8000
+      targetPort: 8000
